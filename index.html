@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplikasi pembelajaran interaktif tentang sistem pencernaan manusia untuk kelas 6 SD dengan desain futuristik">
+    <title>Sistem Pencernaan Manusia - Futuristic Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff00ea;
+            --dark: #0a0e27;
+            --light: #1a1f3a;
+            --accent: #7b2ff7;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --danger: #ff3366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e6ed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animasi Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 217, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 234, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(123, 47, 247, 0.05) 0%, transparent 40%);
+            z-index: -1;
+            animation: pulse 8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #e0e6ed;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            background: rgba(26, 31, 58, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin: 1.5rem 0 1rem;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(10, 14, 39, 0.6);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.3);
+            border-color: var(--primary);
+        }
+
+        /* Enhanced Card Styles for Materi */
+        .organ-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(10, 14, 39, 0.7);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .organ-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+            border-left-color: var(--secondary);
+        }
+
+        .organ-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .organ-content {
+            flex: 1;
+        }
+
+        .organ-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .organ-function {
+            font-weight: 600;
+            color: var(--warning);
+            margin: 0.5rem 0;
+        }
+
+        .organ-detail {
+            margin-bottom: 1rem;
+        }
+
+        .fun-fact {
+            background: rgba(123, 47, 247, 0.2);
+            border-radius: 8px;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .fun-fact-title {
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Simulasi Styles */
+        .simulation-container {
+            position: relative;
+            height: 600px;
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .digestive-tract {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem;
+        }
+
+        .organ {
+            background: rgba(123, 47, 247, 0.2);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem;
+            width: 80%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .organ:hover {
+            background: rgba(123, 47, 247, 0.4);
+            transform: scale(1.02);
+        }
+
+        .organ-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .food-particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--warning), var(--danger));
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: 0 0 10px var(--warning);
+            animation: moveFood 20s linear infinite;
+            animation-play-state: paused;
+        }
+
+        @keyframes moveFood {
+            0% { top: 5%; left: 10%; }
+            10% { top: 15%; left: 50%; }
+            20% { top: 25%; left: 50%; }
+            35% { top: 40%; left: 50%; }
+            50% { top: 55%; left: 50%; }
+            65% { top: 70%; left: 50%; }
+            80% { top: 80%; left: 50%; }
+            95% { top: 90%; left: 80%; }
+            100% { top: 95%; left: 90%; }
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Kuis Styles */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-progress {
+            background: rgba(26, 31, 58, 0.8);
+            border-radius: 10px;
+            height: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-card {
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .question-number {
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #e0e6ed;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            background: rgba(26, 31, 58, 0.6);
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        .option.incorrect {
+            background: rgba(255, 51, 102, 0.2);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .option.disabled::before {
+            display: none;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .result-container {
+            text-align: center;
+            padding: 3rem;
+            display: none;
+        }
+
+        .result-container.active {
+            display: block;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Feedback Styles */
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 51, 102, 0.2);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .correct-answer {
+            margin-top: 0.5rem;
+            font-weight: normal;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 51, 102, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Organ Info Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1f3a 0%, #2a3050 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .simulation-container {
+                height: 500px;
+            }
+
+            .organ {
+                width: 90%;
+                padding: 0.8rem;
+            }
+            
+            .organ-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .organ-icon {
+                font-size: 2rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.8);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+                <span>DIGESTIVE FUTURE</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('materi')" aria-label="Menuju ke bagian Materi"><i class="fas fa-book"></i> Materi</a></li>
+                    <li><a href="#" onclick="showSection('simulasi')" aria-label="Menuju ke bagian Simulasi"><i class="fas fa-play-circle"></i> Simulasi</a></li>
+                    <li><a href="#" onclick="showSection('kuis')" aria-label="Menuju ke bagian Kuis"><i class="fas fa-question-circle"></i> Kuis</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Materi Section -->
+        <section id="materi" class="active" aria-label="Bagian Materi">
+            <h1>Sistem Pencernaan Manusia</h1>
+            
+            <div class="card">
+                <h2>Pengantar Sistem Pencernaan</h2>
+                <p>Sistem pencernaan adalah kumpulan organ yang bekerja sama untuk mengubah makanan yang kita makan menjadi energi dan nutrisi yang dibutuhkan tubuh. Tanpa sistem pencernaan yang baik, tubuh tidak bisa mendapatkan energi dari makanan.</p>
+                <p>Proses pencernaan dimulai dari saat kita memasukkan makanan ke dalam mulut hingga sisa makanan dikeluarkan sebagai feses. Selama perjalanan ini, makanan akan mengalami berbagai proses pengolahan.</p>
+                <p>Sistem pencernaan manusia terdiri dari saluran pencernaan dan organ tambahan yang membantu proses pencernaan.</p>
+            </div>
+
+            <div class="organ-card">
+                <div class="organ-icon">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <div class="organ-content">
+                    <h3 class="organ-title">1. Mulut (Oral Cavity)</h3>
+                    <div class="organ-function">
+                        <i class="fas fa-cogs"></i> Fungsi Utama: Mengunyah dan mencampur makanan dengan air liur
+                    </div>
+                    <div class="organ-detail">
+                        <p>Mulut adalah gerbang pertama sistem pencernaan. Saat kita makan, gigi berfungsi untuk mengunyah makanan menjadi potongan-potongan kecil yang lebih mudah dicerna. Lidah membantu mengatur makanan dan mencampurnya dengan air liur.</p>
+                        <p>Air liur mengandung enzim amilase yang memulai pemecahan karbohidrat (seperti nasi dan roti) menjadi gula yang lebih sederhana. Ini adalah contoh pencernaan kimiawi yang dimulai di mulut.</p>
+                    </div>
+                    <div class="fun-fact">
+                        <div class="fun-fact-title">
+                            <i class="fas fa-lightbulb"></i> Fakta Menarik
+                        </div>
+                        <p>Orang dewasa menghasilkan sekitar 1-1.5 liter air liur setiap hari! Air liur tidak hanya membantu pencernaan, tetapi juga menjaga mulut tetap bersih dan lembab.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="organ-card">
+                <div class="organ-icon">
+                    <i class="fas fa-arrows-alt-v"></i>
+                </div>
+                <div class="organ-content">
+                    <h3 class="organ-title">2. Kerongkongan (Esophagus)</h3>
+                    <div class="organ-function">
+                        <i class="fas fa-cogs"></i> Fungsi Utama: Mengalirkan makanan dari mulut ke lambung
+                    </div>
+                    <div class="organ-detail">
+                        <p>Setelah kita menelan, makanan yang sudah dikunyah akan masuk ke kerongkongan. Kerongkongan adalah tabung otot lurus yang menghubungkan mulut dengan lambung. Panjangnya sekitar 25 cm pada orang dewasa.</p>
+                        <p>Makanan tidak jatuh ke lambung karena gravitasi saja, tetapi didorong oleh gerakan peristaltik. Gerakan ini seperti gelombang yang meremas makanan ke bawah menuju lambung.</p>
+                        <p>Di bagian bawah kerongkongan terdapat sfingter esofagus yang berfungsi seperti katup untuk mencegah makanan dan asam lambung naik kembali ke kerongkongan.</p>
+                    </div>
+                    <div class="fun-fact">
+                        <div class="fun-fact-title">
+                            <i class="fas fa-lightbulb"></i> Fakta Menarik
+                        </div>
+                        <p>Makanan hanya membutuhkan waktu sekitar 7-8 detik untuk melewati kerongkongan! Bahkan jika kita makan sambil terbalik, makanan tetap bisa mencapai lambung karena gerakan peristaltik.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="organ-card">
+                <div class="organ-icon">
+                    <i class="fas fa-drumstick-bite"></i>
+                </div>
+                <div class="organ-content">
+                    <h3 class="organ-title">3. Lambung (Stomach)</h3>
+                    <div class="organ-function">
+                        <i class="fas fa-cogs"></i> Fungsi Utama: Menyimpan makanan, mencerna protein, dan membunuh bakteri
+                    </div>
+                    <div class="organ-detail">
+                        <p>Lambung adalah organ berbentuk seperti huruf J yang dapat memuai dan menampung makanan. Kapasitas lambung orang dewasa sekitar 1-1.5 liter, tetapi bisa memuai hingga 4 liter saat diperlukan.</p>
+                        <p>Di dalam lambung, makanan dicampur dengan asam lambung (asam klorida) yang sangat kuat (pH 1.5-3.5). Asam ini membunuh sebagian besar bakteri yang masuk bersama makanan. Lambung juga menghasilkan enzim pepsin yang memecah protein menjadi asam amino.</p>
+                        <p>Otot-otot lambung berkontraksi untuk mencampur makanan dengan asam dan enzim, membentuk cairan kental yang disebut chyme.</p>
+                    </div>
+                    <div class="fun-fact">
+                        <div class="fun-fact-title">
+                            <i class="fas fa-lightbulb"></i> Fakta Menarik
+                        </div>
+                        <p>Lapisan dalam lambung terus-menerus diganti setiap 2-3 hari! Ini karena asam lambung sangat kuat dan bisa merusak lambung jika tidak dilindungi oleh lapisan lendir yang tebal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="organ-card">
+                <div class="organ-icon">
+                    <i class="fas fa-intestine"></i>
+                </div>
+                <div class="organ-content">
+                    <h3 class="organ-title">4. Usus Halus (Small Intestine)</h3>
+                    <div class="organ-function">
+                        <i class="fas fa-cogs"></i> Fungsi Utama: Penyerapan nutrisi utama dan pencernaan akhir
+                    </div>
+                    <div class="organ-detail">
+                        <p>Usus halus adalah bagian terpanjang dari sistem pencernaan, sekitar 6-7 meter pada orang dewasa! Meskipun namanya "halus", usus ini memiliki peran sangat penting dalam penyerapan nutrisi.</p>
+                        <p>Usus halus terdiri dari tiga bagian: duodenum (bagian pertama, sekitar 25 cm), jejunum (bagian tengah, sekitar 2.5 meter), dan ileum (bagian akhir, sekitar 3.5 meter).</p>
+                        <p>Di duodenum, chyme dari lambung bercampur dengan enzim dari pankreas dan empedu dari hati. Enzim pankreas mencerna karbohidrat, protein, dan lemak, sementara empedu membantu emulsifikasi lemak.</p>
+                        <p>Dinding usus halus memiliki lipatan-lipatan kecil yang disebut villi dan mikrovilli yang sangat meningkatkan luas permukaan penyerapan. Jika direntangkan, luas permukaan usus halus setara dengan lapangan tenis!</p>
+                    </div>
+                    <div class="fun-fact">
+                        <div class="fun-fact-title">
+                            <i class="fas fa-lightbulb"></i> Fakta Menarik
+                        </div>
+                        <p>90% penyerapan nutrisi terjadi di usus halus! Nutrisi seperti vitamin, mineral, protein, karbohidrat, dan lemak diserap melalui dinding usus dan masuk ke aliran darah.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="organ-card">
+                <div class="organ-icon">
+                    <i class="fas fa-grip-lines"></i>
+                </div>
+                <div class="organ-content">
+                    <h3 class="organ-title">5. Usus Besar (Large Intestine)</h3>
+                    <div class="organ-function">
+                        <i class="fas fa-cogs"></i> Fungsi Utama: Menyerap air dan elektrolit, membentuk feses
+                    </div>
+                    <div class="organ-detail">
+                        <p>Usus besar adalah bagian akhir dari saluran pencernaan dengan panjang sekitar 1.5 meter. Meskipun lebih pendek dari usus halus, diameternya lebih besar, sekitar 6-7 cm.</p>
+                        <p>Sisa makanan yang tidak dapat dicerna oleh usus halus masuk ke usus besar. Di sini, air dan elektrolit penting seperti natrium diserap kembali ke tubuh. Proses ini mengubah sisa makanan yang masih cair menjadi feses yang lebih padat.</p>
+                        <p>Usus besar juga menjadi rumah bagi triliunan bakteri baik yang membantu memecah sisa makanan dan memproduksi vitamin K dan beberapa vitamin B. Bakteri ini juga membantu menjaga kesehatan sistem pencernaan.</p>
+                    </div>
+                    <div class="fun-fact">
+                        <div class="fun-fact-title">
+                            <i class="fas fa-lightbulb"></i> Fakta Menarik
+                        </div>
+                        <p>Usus besar mengandung lebih banyak bakteri daripada jumlah sel dalam tubuh manusia! Ada sekitar 100 triliun bakteri di usus besar yang membantu proses pencernaan dan menjaga kesehatan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="organ-card">
+                <div class="organ-icon">
+                    <i class="fas fa-door-open"></i>
+                </div>
+                <div class="organ-content">
+                    <h3 class="organ-title">6. Anus (Rectum & Anus)</h3>
+                    <div class="organ-function">
+                        <i class="fas fa-cogs"></i> Fungsi Utama: Menyimpan dan mengeluarkan sisa pencernaan
+                    </div>
+                    <div class="organ-detail">
+                        <p>Bagian akhir dari sistem pencernaan adalah rektum dan anus. Rektum adalah bagian akhir dari usus besar yang berfungsi sebagai tempat penyimpanan sementara feses sebelum dikeluarkan.</p>
+                        <p>Ketika rektum sudah terisi, sinyal dikirim ke otak yang memberi tahu bahwa kita perlu buang air besar. Proses pengeluaran feses melalui anus disebut defekasi.</p>
+                        <p>Anus memiliki dua sfingter (otot seperti katup): sfingter ani internal yang tidak bisa dikendalikan secara sadar dan sfingter ani eksternal yang bisa kita kendalikan. Kombinasi kedua sfingter ini memungkinkan kita mengontrol kapan saat yang tepat untuk buang air besar.</p>
+                    </div>
+                    <div class="fun-fact">
+                        <div class="fun-fact-title">
+                            <i class="fas fa-lightbulb"></i> Fakta Menarik
+                        </div>
+                        <p>Warna feses normal berasal dari pigmen empedu yang sudah diubah oleh bakteri di usus besar! Warna coklat menunjukkan bahwa sistem pencernaan bekerja dengan baik.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Organ Tambahan Pencernaan</h3>
+                <p>Selain saluran pencernaan utama, ada beberapa organ tambahan yang membantu proses pencernaan meskipun tidak dilewati oleh makanan secara langsung:</p>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> <strong>Hati:</strong> Memproduksi empedu yang membantu pencernaan lemak. Empedu disimpan di kandung empedu dan dilepaskan ke usus halus saat diperlukan.</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> <strong>Kandung Empedu:</strong> Menyimpan dan mengkonsentrasi empedu dari hati sebelum dilepaskan ke usus halus.</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> <strong>Pankreas:</strong> Menghasilkan enzim pencernaan (amilase, lipase, dan protease) yang membantu mencerna karbohidrat, lemak, dan protein di usus halus. Pankreas juga menghasilkan hormon insulin dan glukagon yang mengatur gula darah.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Proses Pencernaan Secara Keseluruhan</h3>
+                <p>Proses pencernaan adalah perjalanan yang luar biasa dari makanan yang kita makan hingga menjadi energi untuk tubuh. Berikut adalah ringkasan singkat prosesnya:</p>
+                <ol>
+                    <li><strong>Ingesti:</strong> Makanan dimasukkan ke dalam mulut</li>
+                    <li><strong>Pencernaan Mekanis:</strong> Pengunyahan di mulut dan pencampuran di lambung</li>
+                    <li><strong>Pencernaan Kimiawi:</strong> Enzim dan asam memecah makanan menjadi nutrisi</li>
+                    <li><strong>Absorpsi:</strong> Nutrisi diserap melalui dinding usus halus ke aliran darah</li>
+                    <li><strong>Egesti:</strong> Sisa pencernaan dikeluarkan dari tubuh</li>
+                </ol>
+                <p>Semua proses ini bekerja sama untuk memastikan tubuh mendapatkan energi dan nutrisi yang dibutuhkan untuk tumbuh, berkembang, dan menjalankan aktivitas sehari-hari.</p>
+            </div>
+        </section>
+
+        <!-- Simulasi Section -->
+        <section id="simulasi" aria-label="Bagian Simulasi">
+            <h1>Simulasi Perjalanan Makanan</h1>
+            
+            <div class="simulation-container" role="img" aria-label="Animasi perjalanan makanan melalui sistem pencernaan">
+                <div class="digestive-tract">
+                    <div class="organ" data-organ="mulut" onclick="showOrganInfo('mulut')">
+                        <div class="organ-title">Mulut</div>
+                        <div>Pengunyahan dan pencampuran dengan air liur</div>
+                    </div>
+                    
+                    <div class="organ" data-organ="kerongkongan" onclick="showOrganInfo('kerongkongan')">
+                        <div class="organ-title">Kerongkongan</div>
+                        <div>Perjalanan makanan ke lambung</div>
+                    </div>
+                    
+                    <div class="organ" data-organ="lambung" onclick="showOrganInfo('lambung')">
+                        <div class="organ-title">Lambung</div>
+                        <div>Pencernaan protein dengan asam lambung</div>
+                    </div>
+                    
+                    <div class="organ" data-organ="usus-halus" onclick="showOrganInfo('usus-halus')">
+                        <div class="organ-title">Usus Halus</div>
+                        <div>Penyerapan nutrisi utama</div>
+                    </div>
+                    
+                    <div class="organ" data-organ="usus-besar" onclick="showOrganInfo('usus-besar')">
+                        <div class="organ-title">Usus Besar</div>
+                        <div>Penyerapan air dan pembentukan feses</div>
+                    </div>
+                    
+                    <div class="organ" data-organ="anus" onclick="showOrganInfo('anus')">
+                        <div class="organ-title">Anus</div>
+                        <div>Pengeluaran sisa pencernaan</div>
+                    </div>
+                    
+                    <div class="food-particle" aria-hidden="true"></div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn" onclick="startSimulation()" aria-label="Mulai simulasi perjalanan makanan">
+                    <i class="fas fa-play"></i> Mulai Simulasi
+                </button>
+                <button class="btn" onclick="resetSimulation()" aria-label="Reset simulasi">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+            
+            <div class="card">
+                <h2>Penjelasan Simulasi</h2>
+                <p>Simulasi ini menunjukkan perjalanan makanan melalui sistem pencernaan manusia. Partikel oranye mewakili makanan yang bergerak dari mulut hingga anus.</p>
+                <p>Setiap organ memiliki fungsi spesifik dalam proses pencernaan:</p>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li><i class="fas fa-arrow-right" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Mulut:</strong> Mekanis dan kimia (amilase)</li>
+                    <li><i class="fas fa-arrow-right" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Lambung:</strong> Asam lambung dan pepsin</li>
+                    <li><i class="fas fa-arrow-right" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Usus Halus:</strong> Enzim pankreas dan empedu</li>
+                    <li><i class="fas fa-arrow-right" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Usus Besar:</strong> Fermentasi bakteri</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Kuis Section -->
+        <section id="kuis" aria-label="Bagian Kuis">
+            <h1>Kuis Sistem Pencernaan</h1>
+            
+            <div class="quiz-container">
+                <div class="quiz-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progress kuis">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div id="quizContent" role="region" aria-label="Pertanyaan kuis">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+                
+                <div class="quiz-controls">
+                    <button class="btn" id="prevBtn" onclick="previousQuestion()" style="display: none;" aria-label="Pertanyaan sebelumnya">
+                        <i class="fas fa-arrow-left"></i> Sebelumnya
+                    </button>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()" aria-label="Pertanyaan selanjutnya">
+                        Selanjutnya <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="result-container" id="resultContainer" role="region" aria-label="Hasil kuis">
+                    <h2>Hasil Kuis</h2>
+                    <div class="score-display" id="scoreDisplay" aria-live="polite">0/10</div>
+                    <div class="result-message" id="resultMessage"></div>
+                    <button class="btn" onclick="restartQuiz()" aria-label="Ulangi kuis">
+                        <i class="fas fa-redo"></i> Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Digestive Future - Sistem Pembelajaran Interaktif | Didesain dengan <i class="fas fa-heart" style="color: var(--danger);"></i> untuk Pendidikan</p>
+        </div>
+    </footer>
+
+    <!-- Organ Info Modal -->
+    <div id="organModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeOrganInfo()" aria-label="Tutup informasi organ">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Organ Information Data
+        const organInfo = {
+            'mulut': {
+                title: 'Mulut (Oral Cavity)',
+                content: `
+                    <p>Mulut adalah awal dari saluran pencernaan. Di dalam mulut terdapat gigi yang berfungsi untuk mengunyah makanan secara mekanis dan lidah yang membantu dalam proses pengecapan dan menelan makanan.</p>
+                    <p><strong>Fungsi Utama:</strong></p>
+                    <ul>
+                        <li>Mengunyah makanan (pencernaan mekanis)</li>
+                        <li>Mencampur makanan dengan air liur (pencernaan kimiawi)</li>
+                        <li>Air liur mengandung enzim amilase yang memulai pemecahan karbohidrat</li>
+                        <li>Membantu membentuk bolus makanan untuk ditelan</li>
+                    </ul>
+                    <p><strong>Struktur Penting:</strong></p>
+                    <ul>
+                        <li>Gigi: untuk mengunyah dan memotong makanan</li>
+                        <li>Lidah: untuk mengecap dan membantu menelan</li>
+                        <li>Kelenjar air liur: memproduksi air liur</li>
+                    </ul>
+                `
+            },
+            'kerongkongan': {
+                title: 'Kerongkongan (Esophagus)',
+                content: `
+                    <p>Kerongkongan adalah tabung otot lurus yang menghubungkan mulut dengan lambung. Panjangnya sekitar 25 cm dan terletak di belakang trakea.</p>
+                    <p><strong>Fungsi Utama:</strong></p>
+                    <ul>
+                        <li>Mengalirkan makanan dari mulut ke lambung</li>
+                        <li>Menggunakan gerakan peristaltik untuk mendorong makanan ke bawah</li>
+                        <li>Mencegah makanan masuk ke trakea dengan epiglotis</li>
+                    </ul>
+                    <p><strong>Struktur Penting:</strong></p>
+                    <ul>
+                        <li>Otot lurik di bagian atas (volunter)</li>
+                        <li>Otot polos di bagian bawah (involunter)</li>
+                        <li>Sfingter esofagus bawah untuk mencegah refluks asam lambung</li>
+                    </ul>
+                `
+            },
+            'lambung': {
+                title: 'Lambung (Stomach)',
+                content: `
+                    <p>Lambung adalah organ berbentuk kantong yang dapat memuai dan menampung makanan. Kapasitas lambung orang dewasa sekitar 1-1.5 liter.</p>
+                    <p><strong>Fungsi Utama:</strong></p>
+                    <ul>
+                        <li>Menyimpan makanan sementara</li>
+                        <li>Mencerna protein dengan enzim pepsin</li>
+                        <li>Membunuh bakteri patogen dengan asam klorida (pH 1.5-3.5)</li>
+                        <li>Membentuk chyme (bubur makanan) untuk dikirim ke usus halus</li>
+                    </ul>
+                    <p><strong>Struktur Penting:</strong></p>
+                    <ul>
+                        <li>Kardia: bagian atas dekat kerongkongan</li>
+                        <li>Fundus: bagian lengkung atas lambung</li>
+                        <li>Korpus: bagian utama lambung</li>
+                        <li>Antrum: bagian bawah lambung</li>
+                        <li>Pilorus: sfingter yang mengatur keluarnya chyme</li>
+                    </ul>
+                `
+            },
+            'usus-halus': {
+                title: 'Usus Halus (Small Intestine)',
+                content: `
+                    <p>Usus halus adalah bagian terpanjang dari saluran pencernaan, sekitar 6-7 meter pada orang dewasa. Meskipun panjang, usus halus memiliki diameter yang lebih kecil dibandingkan usus besar.</p>
+                    <p><strong>Fungsi Utama:</strong></p>
+                    <ul>
+                        <li>Penyerapan nutrisi utama (karbohidrat, protein, lemak, vitamin, mineral)</li>
+                        <li>Pencernaan akhir dengan bantuan enzim dari pankreas dan empedu dari hati</li>
+                        <li>Menghasilkan hormon yang mengatur pencernaan</li>
+                    </ul>
+                    <p><strong>Struktur Penting:</strong></p>
+                    <ul>
+                        <li>Duodenum: bagian pertama usus halus (25 cm), menerima enzim pankreas dan empedu</li>
+                        <li>Jejunum: bagian tengah (2.5 meter), tempat penyerapan nutrisi utama</li>
+                        <li>Ileum: bagian akhir (3.5 meter), menyerap vitamin B12 dan garam empedu</li>
+                        <li>Villi dan mikrovilli: meningkatkan luas permukaan penyerapan</li>
+                    </ul>
+                `
+            },
+            'usus-besar': {
+                title: 'Usus Besar (Large Intestine)',
+                content: `
+                    <p>Usus besar memiliki panjang sekitar 1.5 meter dan diameter lebih besar dibandingkan usus halus. Usus besar mengelilingi usus halus seperti bingkai.</p>
+                    <p><strong>Fungsi Utama:</strong></p>
+                    <ul>
+                        <li>Menyerap air dan elektrolit dari sisa makanan</li>
+                        <li>Membentuk feses yang padat</li>
+                        <li>Menampung feses sementara sebelum dikeluarkan</li>
+                        <li>Menghasilkan vitamin K dan beberapa vitamin B melalui bakteri usus</li>
+                    </ul>
+                    <p><strong>Struktur Penting:</strong></p>
+                    <ul>
+                        <li>Sekum: bagian awal usus besar, terhubung ke apendiks</li>
+                        <li>Kolon asenden: bagian yang naik di sisi kanan perut</li>
+                        <li>Kolon transversum: bagian melintang di bagian atas perut</li>
+                        <li>Kolon desenden: bagian yang turun di sisi kiri perut</li>
+                        <li>Kolon sigmoid: bagian berbentuk S sebelum rektum</li>
+                        <li>Rektum: tempat penampungan feses sementara</li>
+                    </ul>
+                `
+            },
+            'anus': {
+                title: 'Anus (Rectum & Anus)',
+                content: `
+                    <p>Anus adalah bagian akhir dari saluran pencernaan yang berfungsi untuk mengeluarkan sisa pencernaan (feses) dari tubuh.</p>
+                    <p><strong>Fungsi Utama:</strong></p>
+                    <ul>
+                        <li>Menyimpan feses sementara di rektum</li>
+                        <li>Mendeteksi adanya feses di rektum yang memicu refleks defekasi</li>
+                        <li>Mengeluarkan feses melalui proses defekasi</li>
+                        <li>Mengontrol pengeluaran feses dengan sfingter ani</li>
+                    </ul>
+                    <p><strong>Struktur Penting:</strong></p>
+                    <ul>
+                        <li>Rektum: bagian akhir usus besar yang menampung feses</li>
+                        <li>Sfingter ani internal: otot polos yang tidak disadari (involunter)</li>
+                        <li>Sfingter ani eksternal: otot lurik yang dapat dikendalikan (volunter)</li>
+                        <li>Saluran anal: saluran pendek sekitar 3-4 cm</li>
+                    </ul>
+                `
+            }
+        };
+
+        // Quiz Data untuk Kelas 6 SD
+        const quizData = [
+            {
+                question: "Organ pertama yang dilewati makanan saat kita makan adalah?",
+                options: ["Lambung", "Mulut", "Usus Halus", "Kerongkongan"],
+                correct: 1
+            },
+            {
+                question: "Gigi berfungsi untuk...",
+                options: ["Menelan makanan", "Mengunyah makanan", "Mencerna makanan", "Menyerap makanan"],
+                correct: 1
+            },
+            {
+                question: "Makanan yang sudah dikunyah akan ditelan menuju...",
+                options: ["Lambung", "Usus Besar", "Kerongkongan", "Usus Halus"],
+                correct: 2
+            },
+            {
+                question: "Lambung menghasilkan asam untuk...",
+                options: ["Mencerna lemak", "Mencerna protein", "Mencerna karbohidrat", "Menyerap vitamin"],
+                correct: 1
+            },
+            {
+                question: "Setelah lambung, makanan masuk ke...",
+                options: ["Usus Besar", "Usus Halus", "Kerongkongan", "Anus"],
+                correct: 1
+            },
+            {
+                question: "Penyerapan nutrisi utama terjadi di...",
+                options: ["Lambung", "Usus Halus", "Usus Besar", "Mulut"],
+                correct: 1
+            },
+            {
+                question: "Usus besar berfungsi untuk menyerap...",
+                options: ["Protein", "Lemak", "Air", "Vitamin"],
+                correct: 2
+            },
+            {
+                question: "Sisa pencernaan akhirnya dikeluarkan melalui...",
+                options: ["Mulut", "Anus", "Kerongkongan", "Lambung"],
+                correct: 1
+            },
+            {
+                question: "Organ yang memproduksi empedu adalah...",
+                options: ["Pankreas", "Hati", "Lambung", "Usus"],
+                correct: 1
+            },
+            {
+                question: "Air liur mengandung enzim yang memecah...",
+                options: ["Protein", "Lemak", "Karbohidrat", "Vitamin"],
+                correct: 2
+            }
+        ];
+
+        // Quiz Variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        let questionAnswered = [];
+
+        // Navigation
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Initialize quiz when quiz section is shown
+            if (sectionId === 'kuis') {
+                initQuiz();
+            }
+        }
+
+        // Simulation Control
+        function startSimulation() {
+            const foodParticle = document.querySelector('.food-particle');
+            foodParticle.style.animationPlayState = 'running';
+            
+            // Add notification when simulation starts
+            showNotification('Simulasi dimulai! Perhatikan perjalanan makanan melalui sistem pencernaan.');
+        }
+
+        function resetSimulation() {
+            const foodParticle = document.querySelector('.food-particle');
+            foodParticle.style.animation = 'none';
+            setTimeout(() => {
+                foodParticle.style.animation = 'moveFood 20s linear infinite';
+                foodParticle.style.animationPlayState = 'paused';
+            }, 10);
+            
+            // Add notification when simulation is reset
+            showNotification('Simulasi direset. Klik "Mulai Simulasi" untuk memulai kembali.');
+        }
+
+        // Organ Information Modal
+        function showOrganInfo(organId) {
+            const modal = document.getElementById('organModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalTitle.textContent = organInfo[organId].title;
+            modalContent.innerHTML = organInfo[organId].content;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeOrganInfo() {
+            document.getElementById('organModal').style.display = 'none';
+        }
+
+        // Initialize Quiz
+        function initQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            questionAnswered = [];
+            
+            // Reset UI
+            document.getElementById('quizContent').innerHTML = '';
+            document.getElementById('resultContainer').classList.remove('active');
+            document.getElementById('quizContent').style.display = 'block';
+            document.querySelector('.quiz-controls').style.display = 'flex';
+            
+            // Show first question
+            showQuestion();
+            updateProgress();
+        }
+
+        // Show Question
+        function showQuestion() {
+            const question = quizData[currentQuestion];
+            const quizContent = document.getElementById('quizContent');
+            
+            quizContent.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Pertanyaan ${currentQuestion + 1} dari ${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options" role="radiogroup" aria-labelledby="question-${currentQuestion}">
+                        ${question.options.map((option, index) => `
+                            <div class="option" onclick="selectOption(${index})" data-index="${index}" 
+                                 role="radio" aria-checked="false" tabindex="0" 
+                                 onkeypress="if(event.key === 'Enter') selectOption(${index})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-${currentQuestion}"></div>
+                </div>
+            `;
+            
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                setTimeout(() => {
+                    const options = document.querySelectorAll('.option');
+                    options[userAnswers[currentQuestion]].classList.add('selected');
+                    options[userAnswers[currentQuestion]].setAttribute('aria-checked', 'true');
+                    
+                    // Disable all options if question has been answered
+                    if (questionAnswered[currentQuestion]) {
+                        disableOptions();
+                        showFeedback();
+                    }
+                }, 100);
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'inline-block' : 'none';
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.innerHTML = 'Selesai <i class="fas fa-check"></i>';
+                nextBtn.setAttribute('aria-label', 'Selesaikan kuis');
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya <i class="fas fa-arrow-right"></i>';
+                nextBtn.setAttribute('aria-label', 'Pertanyaan selanjutnya');
+            }
+        }
+
+        // Select Option
+        function selectOption(index) {
+            // Check if question has already been answered
+            if (questionAnswered[currentQuestion]) {
+                return;
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('selected');
+                option.setAttribute('aria-checked', 'false');
+            });
+            options[index].classList.add('selected');
+            options[index].setAttribute('aria-checked', 'true');
+            userAnswers[currentQuestion] = index;
+            
+            // Mark question as answered
+            questionAnswered[currentQuestion] = true;
+            
+            // Disable all options
+            disableOptions();
+            
+            // Show feedback
+            showFeedback();
+            
+            // Auto advance to next question after delay
+            setTimeout(() => {
+                if (currentQuestion < quizData.length - 1) {
+                    nextQuestion();
+                } else {
+                    showResult();
+                }
+            }, 2000);
+        }
+
+        // Disable all options for current question
+        function disableOptions() {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.add('disabled');
+                option.setAttribute('tabindex', '-1');
+            });
+        }
+
+        // Show feedback for current question
+        function showFeedback() {
+            const question = quizData[currentQuestion];
+            const feedback = document.getElementById(`feedback-${currentQuestion}`);
+            const selectedOption = userAnswers[currentQuestion];
+            
+            if (selectedOption === question.correct) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <i class="fas fa-check-circle"></i> Jawaban Anda benar!
+                `;
+                
+                // Mark correct option
+                const options = document.querySelectorAll('.option');
+                options[selectedOption].classList.add('correct');
+                
+                // Update score
+                score++;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <i class="fas fa-times-circle"></i> Jawaban Anda salah.
+                    <div class="correct-answer">Jawaban yang benar: ${question.options[question.correct]}</div>
+                `;
+                
+                // Mark incorrect option
+                const options = document.querySelectorAll('.option');
+                options[selectedOption].classList.add('incorrect');
+                
+                // Mark correct option
+                options[question.correct].classList.add('correct');
+            }
+            
+            feedback.style.display = 'block';
+        }
+
+        // Navigation
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+                updateProgress();
+            } else {
+                showResult();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+                updateProgress();
+            }
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = progress + '%';
+            
+            // Update ARIA attributes
+            const quizProgress = document.querySelector('.quiz-progress');
+            quizProgress.setAttribute('aria-valuenow', progress);
+        }
+
+        // Show Result
+        function showResult() {
+            // Hide quiz content
+            document.getElementById('quizContent').style.display = 'none';
+            document.querySelector('.quiz-controls').style.display = 'none';
+            
+            // Show result
+            document.getElementById('scoreDisplay').textContent = `${score}/${quizData.length}`;
+            
+            let message = '';
+            const percentage = (score / quizData.length) * 100;
+            
+            if (percentage >= 80) {
+                message = 'Luar Biasa! Kamu sudah paham betul tentang sistem pencernaan!';
+            } else if (percentage >= 60) {
+                message = 'Bagus! Kamu sudah memahami sebagian besar materi sistem pencernaan.';
+            } else if (percentage >= 40) {
+                message = 'Cukup baik, tapi ada beberapa materi yang perlu dipelajari lagi.';
+            } else {
+                message = 'Kamu perlu mempelajari materi sistem pencernaan lebih lanjut.';
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultContainer').classList.add('active');
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            initQuiz();
+        }
+
+        // Show Notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            notification.setAttribute('role', 'alert');
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('organModal');
+            if (event.target === modal) {
+                closeOrganInfo();
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pause simulation initially
+            const foodParticle = document.querySelector('.food-particle');
+            if (foodParticle) {
+                foodParticle.style.animationPlayState = 'paused';
+            }
+            
+            // Initialize quiz if on quiz section
+            if (document.getElementById('kuis').classList.contains('active')) {
+                initQuiz();
+            }
+        });
+    </script>
+</body>
+</html>
